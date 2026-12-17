@@ -41,19 +41,19 @@ The gallery uses the application screenshots in [`images/`](images/).
 
 | Landing page | Sign in |
 | --- | --- |
-| ![ResQConnect landing page](images/mainpage.png) | ![ResQConnect sign in](images/login.png) |
+| ![ResQConnect landing page](images/landing.jpg) | ![ResQConnect sign in](images/login.jpg) |
 
 | Registration | Rescue cases |
 | --- | --- |
-| ![Account registration](images/signup.png) | ![Rescue case list](images/rescuepage.png) |
+| ![Account registration](images/register.jpg) | ![Rescue case list](images/rescue-cases.jpg) |
 
 | Citizen profile | Volunteer dashboard |
 | --- | --- |
-| ![Citizen profile](images/citizenprofile.png) | ![Volunteer dashboard](images/volunteerdash.png) |
+| ![Citizen profile](images/citizen-profile.jpg) | ![Volunteer dashboard](images/volunteer-dashboard.jpg) |
 
 | NGO dashboard | Donation form |
 | --- | --- |
-| ![NGO dashboard](images/ngodash.png) | ![Donation form](images/donation.png) |
+| ![NGO dashboard](images/ngo-dashboard.jpg) | ![Donation form](images/donation.jpg) |
 
 Additional project screenshots are also available in [`images/`](images/).
 
