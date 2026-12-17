@@ -1,0 +1,25 @@
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+
+# Dependencies and generated builds
+node_modules/
+frontend/build/
+backend/__pycache__/
+__pycache__/
+*.py[cod]
+
+# Runtime uploads, logs, and generated receipts
+backend/uploads/*
+!backend/uploads/.gitkeep
+backend/receipts/*
+!backend/receipts/.gitkeep
+backend/*.log
+*.log
+
+# Editor and operating system files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

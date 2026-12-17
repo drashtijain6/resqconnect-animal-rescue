@@ -1,0 +1,30 @@
+.fdog-strip {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  white-space: nowrap;
+  /* animate leftward for a marquee effect */
+  animation: marquee 18s linear infinite;
+}
+
+.fdog-strip img {
+  height: 3rem;
+  width: auto;
+  object-fit: contain;
+  display: inline-block;
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fdog-strip {
+    animation: none !important;
+  }
+}

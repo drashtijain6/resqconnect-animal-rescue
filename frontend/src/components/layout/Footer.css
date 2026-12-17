@@ -1,0 +1,304 @@
+/* ===============================
+   FOOTER WRAPPER – SAFE SCROLL REVEAL
+================================ */
+
+/* Default: ALWAYS visible */
+.footer-wrapper {
+  position: relative;
+  overflow: hidden;
+  opacity: 1;
+  transform: none;
+}
+
+/* JS enables animation */
+.footer-wrapper.js-enabled {
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+/* Revealed state */
+.footer-wrapper.js-enabled.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+/* ===============================
+   DOG STRIP
+================================ */
+.Fdog_sec {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 0 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  list-style: none;
+  background: transparent;
+  z-index: 10;
+}
+
+.Fdog_sec li img {
+  max-width: 150px;
+  display: block;
+  transform: translateY(55px);
+  transition: transform 0.25s ease, filter 0.25s ease;
+  filter: drop-shadow(0 6px 6px rgba(0,0,0,0.15)) saturate(0.9);
+  will-change: transform;
+  cursor: pointer;
+}
+
+.Fdog_sec li:hover img {
+  transform: translateY(48px) scale(1.05);
+  filter: drop-shadow(0 6px 6px rgba(0,0,0,0.15)) saturate(1.05);
+  animation: wag 0.25s ease-in-out;
+}
+
+@keyframes wag {
+  0% { rotate: 0deg; }
+  50% { rotate: 1.5deg; }
+  100% { rotate: 0deg; }
+}
+
+/* ===============================
+   WAVE
+================================ */
+.footer-wave {
+  position: relative;
+  margin-top: 120px;
+  z-index: 2;
+}
+
+.footer-wave svg {
+  display: block;
+  width: 100%;
+  height: 90px;
+  animation: waveFloat 6s ease-in-out infinite;
+}
+
+@keyframes waveFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(6px); }
+}
+
+/* ===============================
+   FOOTER
+================================ */
+.footer {
+  background: #93aaa4 url('../../assets/images/footer-bg-01-edited.jpg') repeat;
+  padding: 100px 0 40px;
+}
+
+/* ===============================
+   CONTENT
+================================ */
+.footer-inner {
+  max-width: 1200px;
+  margin: auto;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+  gap: 40px;
+}
+
+/* ===============================
+   FOOTER COLUMNS
+================================ */
+.footer-col {
+  transition: transform 0.35s ease;
+  will-change: transform;
+}
+
+.footer-col:hover {
+  transform: translateY(-6px);
+}
+
+.footer-logo {
+  width: 210px;
+  margin-bottom: 20px;
+}
+
+.footer-col p,
+.footer-col li {
+  max-width: 420px;
+  line-height: 1.9;
+  color: #333;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.footer-col li:hover {
+  transform: translateX(4px);
+  color: #000;
+}
+
+.footer-col h6 {
+  font-size: 28px;
+  margin-bottom: 20px;
+  color: #333;
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+
+.footer-col:hover h6 {
+  color: #0056b3;
+}
+
+/* ===============================
+   ORGANIZATIONS LINKS
+================================ */
+.footer-col.organizations ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-col.organizations ul li {
+  margin-bottom: 10px;
+}
+
+.footer-col.organizations ul li a {
+  color: #333;
+  text-decoration: none;
+  opacity: 0.9;
+  position: relative;
+  transition: color 0.15s ease, opacity 0.15s ease;
+  cursor: pointer;
+}
+
+.footer-col.organizations ul li a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0;
+  height: 2px;
+  background: currentColor;
+  transition: width 0.25s ease;
+}
+
+.footer-col.organizations ul li a:hover {
+  opacity: 1;
+  color: #0056b3;
+}
+
+.footer-col.organizations ul li a:hover::after {
+  width: 100%;
+}
+
+/* ===============================
+   CONTACT (FIND US)
+================================ */
+.contact {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 12px 0;
+}
+
+/* ICON SIZE TUNING – SCALES WITH TEXT */
+.contact svg,
+.contact i {
+  font-size: 1.15em;     /* slightly bigger than text */
+  width: 1.15em;
+  height: 1.15em;
+  flex-shrink: 0;
+  opacity: 0.9;
+  margin-top: 2px;       /* optical alignment */
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+/* Subtle emphasis on hover */
+.contact:hover svg,
+.contact:hover i {
+  transform: scale(1.08);
+  opacity: 1;
+}
+
+/* ===============================
+   SOCIAL LINKS
+================================ */
+.social_link {
+  display: flex;
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.social_link a {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  will-change: transform;
+  cursor: pointer;
+}
+
+.social_link a:hover {
+  transform: scale(1.15) rotate(6deg);
+}
+
+.social_link a:nth-child(1) { background: #3b5998; }
+.social_link a:nth-child(2) { background: #1da1f2; }
+.social_link a:nth-child(3) { background: #e1306c; }
+.social_link a:nth-child(4) { background: #ff0000; }
+
+.social_link svg {
+  color: #fff;
+  font-size: 22px;
+}
+
+/* ===============================
+   ACTIVE / TAP FEEDBACK
+================================ */
+.footer a:active,
+.social_link a:active {
+  transform: scale(0.96);
+}
+
+/* ===============================
+   ACCESSIBILITY – FOCUS STATES
+================================ */
+.footer a:focus-visible {
+  outline: 2px dashed #0056b3;
+  outline-offset: 4px;
+}
+
+/* ===============================
+   COPYRIGHT
+================================ */
+.copyright {
+  text-align: left;
+  margin-top: 50px;
+  padding-top: 30px;
+  border-top: 1px solid #ccc;
+}
+
+/* ===============================
+   RESPONSIVE
+================================ */
+@media (max-width: 992px) {
+  .Fdog_sec li img {
+    max-width: 90px;
+    transform: translateY(20px);
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ===============================
+   REDUCED MOTION SUPPORT
+================================ */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
