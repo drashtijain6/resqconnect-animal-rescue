@@ -37,25 +37,25 @@ These capabilities are implemented in the repository; external services require 
 
 ## Screenshots
 
-The gallery uses the application screenshots in [`images/`](images/).
+The gallery uses the original application screenshots stored in `.github/readme-images/`.
 
 | Landing page | Sign in |
 | --- | --- |
-| ![ResQConnect landing page](images/landing.jpg) | ![ResQConnect sign in](images/login.jpg) |
+| ![ResQConnect landing page](.github/readme-images/landing.jpg) | ![ResQConnect sign in](.github/readme-images/login.jpg) |
 
 | Registration | Rescue cases |
 | --- | --- |
-| ![Account registration](images/register.jpg) | ![Rescue case list](images/rescue-cases.jpg) |
+| ![Account registration](.github/readme-images/register.jpg) | ![Rescue case list](.github/readme-images/rescue-cases.jpg) |
 
 | Citizen profile | Volunteer dashboard |
 | --- | --- |
-| ![Citizen profile](images/citizen-profile.jpg) | ![Volunteer dashboard](images/volunteer-dashboard.jpg) |
+| ![Citizen profile](.github/readme-images/citizen-profile.jpg) | ![Volunteer dashboard](.github/readme-images/volunteer-dashboard.jpg) |
 
 | NGO dashboard | Donation form |
 | --- | --- |
-| ![NGO dashboard](images/ngo-dashboard.jpg) | ![Donation form](images/donation.jpg) |
+| ![NGO dashboard](.github/readme-images/ngo-dashboard.jpg) | ![Donation form](.github/readme-images/donation.jpg) |
 
-Additional project screenshots are also available in [`images/`](images/).
+The project reference images are available in [`images/`](images/).
 
 ## Technology
 
