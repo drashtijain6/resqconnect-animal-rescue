@@ -37,25 +37,25 @@ These capabilities are implemented in the repository; external services require 
 
 ## Screenshots
 
-The gallery uses captured application screens stored in `docs/screenshots/`.
+The gallery uses the application screenshots in [`images/`](images/).
 
 | Landing page | Sign in |
 | --- | --- |
-| ![ResQConnect landing page](docs/screenshots/landing.jpg) | ![ResQConnect sign in](docs/screenshots/login.jpg) |
+| ![ResQConnect landing page](images/mainpage.png) | ![ResQConnect sign in](images/login.png) |
 
 | Registration | Rescue cases |
 | --- | --- |
-| ![Account registration](docs/screenshots/register.jpg) | ![Rescue case list](docs/screenshots/rescue-cases.jpg) |
+| ![Account registration](images/signup.png) | ![Rescue case list](images/rescuepage.png) |
 
 | Citizen profile | Volunteer dashboard |
 | --- | --- |
-| ![Citizen profile](docs/screenshots/citizen-profile.jpg) | ![Volunteer dashboard](docs/screenshots/volunteer-dashboard.jpg) |
+| ![Citizen profile](images/citizenprofile.png) | ![Volunteer dashboard](images/volunteerdash.png) |
 
 | NGO dashboard | Donation form |
 | --- | --- |
-| ![NGO dashboard](docs/screenshots/ngo-dashboard.jpg) | ![Donation form](docs/screenshots/donation.jpg) |
+| ![NGO dashboard](images/ngodash.png) | ![Donation form](images/donation.png) |
 
-Additional UI reference images provided with the project are kept in [`images/`](images/).
+Additional project screenshots are also available in [`images/`](images/).
 
 ## Technology
 
@@ -154,7 +154,7 @@ Never commit `.env` files or real credentials. Environment variable names are do
 │       ├── components/
 │       ├── pages/
 │       └── services/
-├── docs/screenshots/    # Selected application captures
+├── images/              # Project screenshots
 └── images/              # UI reference images supplied with the project
 ```
 
