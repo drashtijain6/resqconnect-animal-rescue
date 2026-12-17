@@ -1,26 +1,65 @@
 # ResQConnect API
 
-The backend is an Express API using Sequelize and MySQL. Its entry point is `server.js`; route modules are in `routes/`, data models are in `models/`, and supporting services and middleware are in their respective folders.
+The API is an Express server that uses MySQL through Sequelize. Start MySQL before starting the API.
 
-## Local setup
+## Requirements
 
-Requirements: Node.js 18+, npm, and MySQL.
+- Node.js 18 or newer and npm
+- MySQL 5.7 or newer
 
-1. Create a MySQL database named `resqconnect`.
-2. Copy `.env.example` to `.env` and set local database credentials and a strong `JWT_SECRET`.
-3. Install and start the API:
+## Set up the database
 
-   ```bash
-   npm install
-   npm run dev
-   ```
+Create an empty database named `resqconnect` using your MySQL client:
 
-The server defaults to port `5000`. The API must connect to MySQL at startup. Optional Google sign-in, Razorpay, and SMTP features need provider credentials in the environment.
+```sql
+CREATE DATABASE resqconnect CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+```
 
-## Route groups
+## Install and configure
 
-The server registers authentication, rescue, volunteer, NGO, dashboard, location, and payment routes. See the modules in `routes/` for current paths and request details. A health endpoint is exposed by `server.js`.
+Run these commands from the `backend` folder. Copy the example environment file, then edit `.env` with the username and password for your local MySQL account.
 
-## Security
+PowerShell:
 
-Do not commit `.env` or paste credential values into documentation. Use `.env.example` as a placeholder-only template, rotate credentials that may have been exposed, and use managed secrets with HTTPS in deployed environments.
+```powershell
+Copy-Item .env.example .env
+npm ci
+```
+
+macOS or Linux:
+
+```sh
+cp .env.example .env
+npm ci
+```
+
+At minimum, set `DB_USER`, `DB_PASSWORD`, `DB_NAME=resqconnect`, `DB_HOST`, `DB_PORT`, and a strong, private `JWT_SECRET`. Use separate random values for the other token secrets. Keep `.env` on your computer; never commit it.
+
+The server creates missing model tables when it starts. It does not automatically alter existing tables to match changed models. Use a fresh local database for a first run.
+
+## Start and check the API
+
+```sh
+npm run dev
+```
+
+The API listens on `http://localhost:5000` by default. Check that it is running at [http://localhost:5000/health](http://localhost:5000/health). The frontend expects the API at this address by default.
+
+## Optional services
+
+- Google sign-in needs a Google OAuth client ID in `GOOGLE_CLIENT_ID` that matches the frontend configuration and allowed origins.
+- Donation checkout needs `RAZORPAY_KEY_ID` and `RAZORPAY_KEY_SECRET`; the frontend also needs its public Razorpay key.
+- Email flows need the SMTP or email provider settings used by the selected mail utility in this project.
+- AI-assisted rescue guidance needs `GEMINI_API_KEY`.
+
+The core API and rescue workflows can be started without configuring these optional services, but their related features will not work until configured.
+
+## Project layout
+
+- `server.js` starts the API and registers middleware and routes.
+- `routes/` defines the API endpoints.
+- `controllers/`, `services/`, and `middleware/` implement request handling and shared behavior.
+- `models/` defines the Sequelize models and associations.
+- `utils/` contains email and PDF helpers.
+
+Never commit real credentials or production data. For deployment, use managed secrets, HTTPS, and durable, access-controlled storage for user uploads.
